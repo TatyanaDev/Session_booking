@@ -1,16 +1,20 @@
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Poppins, Kaisei_Tokumin } from 'next/font/google';
 import type { Metadata } from 'next';
 import React from 'react';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const poppins = Poppins({
+  variable: '--font-poppins',
+  weight: ['400', '500', '600'],
   subsets: ['latin'],
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const kaisei = Kaisei_Tokumin({
+  variable: '--font-kaisei',
+  weight: ['700'],
   subsets: ['latin'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -21,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+      <body className={`${poppins.variable} ${kaisei.variable} antialiased`}>{children}</body>
     </html>
   );
 }
