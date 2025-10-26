@@ -1,15 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  /* --background: #ffffff;
-  --foreground: #171717; */
-}
-
-@theme inline {
-  /* --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono); */
+  --text-primary: #16171b;
+  --text-secondary: #8f91a1;
+  --text-accent: #de3a6b;
 }
 
 body {
@@ -22,7 +16,7 @@ body {
   min-height: 100vh;
 }
 
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   body {
     background-image: url("/images/bg/desktop.webp");
     background-position: center;
