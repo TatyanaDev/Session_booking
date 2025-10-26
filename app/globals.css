@@ -7,7 +7,7 @@
 }
 
 body {
-  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), var(--font-kaisei), Arial, Helvetica, sans-serif;
   background-image: url("/images/bg/mobile.webp");
   background-position: top center;
   background-repeat: no-repeat;
