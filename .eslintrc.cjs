@@ -12,5 +12,5 @@ module.exports = {
   },
   plugins: ["@typescript-eslint"],
   extends: ["airbnb", "airbnb/hooks", "airbnb-typescript"],
-  ignorePatterns: [".next/", "node_modules/", "build/", "out/", "next-env.d.ts"],
+  ignorePatterns: [".next/", "node_modules/", "build/", "out/", "next-env.d.ts", ".eslintrc.cjs"],
 };
