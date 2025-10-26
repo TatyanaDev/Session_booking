@@ -123,27 +123,27 @@ export default function BookingPage(): JSX.Element {
 
   return (
     <>
-      <header className="hidden md:block backdrop-blur-[68px] pt-5 pb-[26px] px-5 bg-[#00000033] border-b border-[#FFFFFF66]">
+      <header className="hidden sm:block backdrop-blur-[68px] pt-5 pb-[26px] px-5 bg-[#00000033] border-b border-[#FFFFFF66]">
         <h1 className="text-white text-[22px] font-semibold max-w-[1170px] w-full mx-auto">6037 Venture Partnership</h1>
       </header>
 
-      <main className="flex items-center justify-center min-h-screen md:min-h-[calc(100vh-80px)] px-5 md:items-center md:justify-center">
-        <section aria-labelledby="booking-title" className="bg-white w-full pl-5 pr-0 md:px-6 pt-8 pb-3 md:py-10 bottom-0 left-0 right-0 fixed md:static rounded-t-3xl md:rounded-2xl md:max-w-[568px] md:shadow-[0px_20px_52px_0px_#00000040]">
-          <header className="flex items-center md:justify-center gap-x-5 mb-8 md:mb-10">
-            <Image src="/images/avatar.webp" alt="Your stylist" className="hidden md:block" width={120} height={120} loading="eager" />
-            <div className="max-w-[344px] md:max-w-[309px]">
+      <main className="flex items-center justify-center min-h-screen sm:min-h-[calc(100vh-80px)] px-5 sm:items-center sm:justify-center">
+        <section aria-labelledby="booking-title" className="bg-white w-full pl-5 pr-0 sm:px-6 pt-8 pb-3 sm:py-10 bottom-0 left-0 right-0 fixed sm:static rounded-t-3xl sm:rounded-2xl sm:max-w-[568px] sm:shadow-[0px_20px_52px_0px_#00000040]">
+          <header className="flex items-center sm:justify-center gap-x-5 mb-8 sm:mb-10">
+            <Image src="/images/avatar.webp" alt="Your stylist" className="hidden sm:block" width={120} height={120} loading="eager" />
+            <div className="max-w-[344px] sm:max-w-[309px]">
               <h2 id="booking-title" className="text-[28px] text-(--text-primary) font-(family-name:--font-kaisei) font-bold mb-2">
                 Book a Session
               </h2>
-              <p className="text-(--text-secondary) text-[16px] md:text-[14px]">Choose a date and time that is convenient for you to e-meet your stylist</p>
+              <p className="text-(--text-secondary) text-[16px] sm:text-[14px]">Choose a date and time that is convenient for you to e-meet your stylist</p>
             </div>
           </header>
 
           <div className="space-y-6 relative">
-            <div className="hidden md:block absolute top-2 right-[21px] min-w-[97px] h-full pointer-events-none z-20 bg-[linear-gradient(270deg,#ffffff_0%,rgba(255,255,255,0)_100%)]" />
+            <div className="hidden sm:block absolute top-2 right-[21px] min-w-[97px] h-full pointer-events-none z-20 bg-[linear-gradient(270deg,#ffffff_0%,rgba(255,255,255,0)_100%)]" />
 
-            <div className="flex items-center mb-8 md:mb-10">
-              <button type="button" className="hidden md:flex shrink-0 w-6 h-6 items-center justify-center z-10 mr-6 cursor-pointer mt-6" onClick={() => handleScroll('left')} disabled={!dateScroll.canScrollLeft} aria-label="Scroll left">
+            <div className="flex items-center mb-8 sm:mb-10">
+              <button type="button" className="hidden sm:flex shrink-0 w-6 h-6 items-center justify-center z-10 mr-6 cursor-pointer mt-6" onClick={() => handleScroll('left')} disabled={!dateScroll.canScrollLeft} aria-label="Scroll left">
                 <svg width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M0.186834 7.90112C-0.062273 8.15022 -0.062273 8.56005 0.186834 8.80915L7.90112 16.5234C8.15023 16.7725 8.56005 16.7725 8.80916 16.5234C9.05826 16.2743 9.05826 15.8645 8.80916 15.6154L1.54889 8.35513L8.80916 1.09487C9.05826 0.845759 9.05826 0.435938 8.80916 0.18683C8.56005 -0.0622768 8.15023 -0.0622768 7.90112 0.18683L0.186834 7.90112Z" fill={dateScroll.canScrollLeft ? 'var(--text-primary)' : '#C0C1D1'} />
                 </svg>
@@ -161,7 +161,7 @@ export default function BookingPage(): JSX.Element {
                 ))}
               </div>
 
-              <button type="button" className="hidden md:flex shrink-0 w-6 h-6 items-center justify-center z-10 ml-6 cursor-pointer mt-6" onClick={() => handleScroll('right')} disabled={!dateScroll.canScrollRight} aria-label="Scroll right">
+              <button type="button" className="hidden sm:flex shrink-0 w-6 h-6 items-center justify-center z-10 ml-6 cursor-pointer mt-6" onClick={() => handleScroll('right')} disabled={!dateScroll.canScrollRight} aria-label="Scroll right">
                 <svg width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M8.80915 7.90112C9.05826 8.15022 9.05826 8.56005 8.80915 8.80915L1.09487 16.5234C0.845759 16.7725 0.435938 16.7725 0.18683 16.5234C-0.0622768 16.2743 -0.0622768 15.8645 0.18683 15.6154L7.4471 8.35513L0.18683 1.09487C-0.0622768 0.845759 -0.0622768 0.435938 0.18683 0.18683C0.435938 -0.0622768 0.845759 -0.0622768 1.09487 0.18683L8.80915 7.90112Z" fill={dateScroll.canScrollRight ? '#16171B' : '#C0C1D1'} />
                 </svg>
@@ -169,8 +169,8 @@ export default function BookingPage(): JSX.Element {
             </div>
 
             {selectedDate && (
-              <div className="flex items-center mb-[89px] md:mb-[146px]">
-                <button type="button" className="hidden md:flex shrink-0 w-6 h-6 items-center justify-center z-10 mr-6 cursor-pointer" onClick={() => handleSlotScroll('left')} disabled={!timeScroll.canScrollLeft} aria-label="Scroll left">
+              <div className="flex items-center mb-[89px] sm:mb-[146px]">
+                <button type="button" className="hidden sm:flex shrink-0 w-6 h-6 items-center justify-center z-10 mr-6 cursor-pointer" onClick={() => handleSlotScroll('left')} disabled={!timeScroll.canScrollLeft} aria-label="Scroll left">
                   <svg width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0.186834 7.90112C-0.062273 8.15022 -0.062273 8.56005 0.186834 8.80915L7.90112 16.5234C8.15023 16.7725 8.56005 16.7725 8.80916 16.5234C9.05826 16.2743 9.05826 15.8645 8.80916 15.6154L1.54889 8.35513L8.80916 1.09487C9.05826 0.845759 9.05826 0.435938 8.80916 0.18683C8.56005 -0.0622768 8.15023 -0.0622768 7.90112 0.18683L0.186834 7.90112Z" fill={timeScroll.canScrollLeft ? '#16171B' : '#C0C1D1'} />
                   </svg>
@@ -190,7 +190,7 @@ export default function BookingPage(): JSX.Element {
                   })}
                 </div>
 
-                <button type="button" className="hidden md:flex shrink-0 w-6 h-6 items-center justify-center z-10 ml-6 cursor-pointer" onClick={() => handleSlotScroll('right')} disabled={!timeScroll.canScrollRight} aria-label="Scroll right">
+                <button type="button" className="hidden sm:flex shrink-0 w-6 h-6 items-center justify-center z-10 ml-6 cursor-pointer" onClick={() => handleSlotScroll('right')} disabled={!timeScroll.canScrollRight} aria-label="Scroll right">
                   <svg width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M8.80915 7.90112C9.05826 8.15022 9.05826 8.56005 8.80915 8.80915L1.09487 16.5234C0.845759 16.7725 0.435938 16.7725 0.18683 16.5234C-0.0622768 16.2743 -0.0622768 15.8645 0.18683 15.6154L7.4471 8.35513L0.18683 1.09487C-0.0622768 0.845759 -0.0622768 0.435938 0.18683 0.18683C0.435938 -0.0622768 0.845759 -0.0622768 1.09487 0.18683L8.80915 7.90112Z" fill={timeScroll.canScrollRight ? '#16171B' : '#C0C1D1'} />
                   </svg>
@@ -199,8 +199,8 @@ export default function BookingPage(): JSX.Element {
             )}
           </div>
 
-          <div className="flex justify-center pr-5 md:pr-0">
-            <button type="button" onClick={handleConfirm} disabled={!selectedDate || !selectedTime} className={clsx('w-full md:max-w-[370px] text-white font-semibold text-[16px] rounded-full py-[18px]', selectedDate && selectedTime ? 'bg-(--text-primary) cursor-pointer' : 'bg-[#dadbe8] cursor-not-allowed')}>
+          <div className="flex justify-center pr-5 sm:pr-0">
+            <button type="button" onClick={handleConfirm} disabled={!selectedDate || !selectedTime} className={clsx('w-full sm:max-w-[370px] text-white font-semibold text-[16px] rounded-full py-[18px]', selectedDate && selectedTime ? 'bg-(--text-primary) cursor-pointer' : 'bg-[#dadbe8] cursor-not-allowed')}>
               Confirm
             </button>
           </div>
