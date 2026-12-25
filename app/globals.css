@@ -4,16 +4,16 @@
   --text-primary: #16171b;
   --text-secondary: #8f91a1;
   --text-accent: #de3a6b;
+  --text-disabled: #c0c1d1;
+  --border-primary: #e8ebf4;
+  --bg-selected: #f7f7fc;
+  --bg-mobile: #f29b18;
+  --bg-mobile-ellipse: #944700;
 }
 
 body {
   font-family: var(--font-poppins), var(--font-kaisei), Arial, Helvetica, sans-serif;
-  background-image: url("/images/bg/mobile.webp");
-  background-position: top center;
-  background-repeat: no-repeat;
-  background-color: #ffa500;
-  background-size: contain;
-  min-height: 100vh;
+  background-color: var(--bg-mobile);
 }
 
 @media screen and (min-width: 640px) {
@@ -21,7 +21,6 @@ body {
     /* 1px of the 1440px-wide Figma frame, so the circles scale with the screen */
     --figma-px: calc(100vw / 1440);
     background-color: #e28f11;
-    background-image: none;
   }
 
   body::before,
@@ -31,8 +30,8 @@ body {
     z-index: -1;
     border-radius: 50%;
     background-color: #aa580d;
-    /* Figma layer blur 412 = CSS blur 206 */
-    filter: blur(calc(206 * var(--figma-px)));
+    /* Figma layer blur 412 renders like CSS blur 180 */
+    filter: blur(calc(180 * var(--figma-px)));
     pointer-events: none;
   }
 
@@ -50,6 +49,19 @@ body {
     left: calc(-331 * var(--figma-px));
     width: calc(946 * var(--figma-px));
     height: calc(946 * var(--figma-px));
+  }
+}
+
+/* Keeps the card readable on 2K and 4K; min-height leaves room for it on ultrawide screens */
+@media screen and (min-width: 2560px) and (min-height: 1000px) {
+  .booking-card {
+    zoom: 1.5;
+  }
+}
+
+@media screen and (min-width: 3840px) and (min-height: 1300px) {
+  .booking-card {
+    zoom: 2;
   }
 }
 

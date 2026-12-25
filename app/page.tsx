@@ -6,6 +6,7 @@ import React, {
 import { getUnixTime } from 'date-fns';
 import clsx from 'clsx';
 import AvatarHeader from './components/AvatarHeader';
+import MobileHero from './components/MobileHero';
 import TimePicker from './components/TimePicker';
 import DatePicker from './components/DatePicker';
 import { updateScroll } from './utils/scroll';
@@ -52,8 +53,10 @@ export default function BookingPage(): JSX.Element {
   };
 
   return (
-    <main className="flex items-center justify-center min-h-screen px-5 sm:items-center sm:justify-center">
-      <section aria-labelledby="booking-title" className="bg-white w-full pl-5 pr-0 sm:px-6 pt-8 pb-3 sm:py-10 bottom-0 left-0 right-0 fixed sm:static rounded-t-3xl sm:rounded-2xl sm:max-w-[568px] sm:shadow-[0px_20px_52px_0px_#00000040]">
+    <main className="flex flex-col sm:flex-row min-h-dvh sm:px-5 sm:items-center sm:justify-center">
+      <MobileHero />
+
+      <section aria-labelledby="booking-title" className="booking-card bg-white w-full pl-5 pr-0 sm:px-6 pt-8 pb-3 sm:py-10 relative sm:static flex flex-col grow sm:block sm:grow-0 -mt-6 sm:mt-0 rounded-t-3xl sm:rounded-2xl sm:max-w-[568px] sm:shadow-[0px_20px_52px_0px_#00000040]">
         <AvatarHeader />
 
         <div className="space-y-6 relative">
@@ -81,7 +84,7 @@ export default function BookingPage(): JSX.Element {
           )}
         </div>
 
-        <div className="flex justify-center pr-5 sm:pr-0">
+        <div className="flex justify-center pr-5 sm:pr-0 mt-auto">
           <button type="button" onClick={handleConfirm} disabled={!selectedDate || !selectedTime} className={clsx('w-full sm:max-w-[370px] text-white font-semibold text-[16px] rounded-full py-[18px]', selectedDate && selectedTime ? 'bg-(--text-primary) cursor-pointer' : 'bg-[#dadbe8] cursor-not-allowed')}>
             Confirm
           </button>
