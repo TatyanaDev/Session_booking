@@ -1,7 +1,7 @@
 'use client';
 
 import React, {
-  useEffect, useRef, useState, MouseEventHandler, JSX,
+  useEffect, useRef, useState, useSyncExternalStore, MouseEventHandler, JSX,
 } from 'react';
 import { getUnixTime } from 'date-fns';
 import clsx from 'clsx';
@@ -10,7 +10,8 @@ import TimePicker from './components/TimePicker';
 import DatePicker from './components/DatePicker';
 import { updateScroll } from './utils/scroll';
 import { ScrollState } from './interfaces';
-import Header from './components/Header';
+
+const subscribe = () => () => { };
 
 export default function BookingPage(): JSX.Element {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
@@ -24,13 +25,16 @@ export default function BookingPage(): JSX.Element {
     canScrollRight: true,
   });
 
+  // The page is prerendered at build time, so dates are rendered only in the visitor's browser
+  const isClient = useSyncExternalStore(subscribe, () => true, () => false);
+
   const dateScrollRef = useRef<HTMLDivElement | null>(null);
   const timeScrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     updateScroll(dateScrollRef, setDateScroll);
     updateScroll(timeScrollRef, setTimeScroll);
-  }, []);
+  }, [selectedDate]);
 
   const handleDateSelect = (date: Date) => {
     setSelectedDate(date);
@@ -48,16 +52,14 @@ export default function BookingPage(): JSX.Element {
   };
 
   return (
-    <>
-      <Header />
+    <main className="flex items-center justify-center min-h-screen px-5 sm:items-center sm:justify-center">
+      <section aria-labelledby="booking-title" className="bg-white w-full pl-5 pr-0 sm:px-6 pt-8 pb-3 sm:py-10 bottom-0 left-0 right-0 fixed sm:static rounded-t-3xl sm:rounded-2xl sm:max-w-[568px] sm:shadow-[0px_20px_52px_0px_#00000040]">
+        <AvatarHeader />
 
-      <main className="flex items-center justify-center min-h-screen sm:min-h-[calc(100vh-80px)] px-5 sm:items-center sm:justify-center">
-        <section aria-labelledby="booking-title" className="bg-white w-full pl-5 pr-0 sm:px-6 pt-8 pb-3 sm:py-10 bottom-0 left-0 right-0 fixed sm:static rounded-t-3xl sm:rounded-2xl sm:max-w-[568px] sm:shadow-[0px_20px_52px_0px_#00000040]">
-          <AvatarHeader />
+        <div className="space-y-6 relative">
+          <div className="hidden sm:block absolute top-2 right-[21px] min-w-[97px] h-full pointer-events-none z-20 bg-[linear-gradient(270deg,#ffffff_0%,rgba(255,255,255,0)_100%)]" />
 
-          <div className="space-y-6 relative">
-            <div className="hidden sm:block absolute top-2 right-[21px] min-w-[97px] h-full pointer-events-none z-20 bg-[linear-gradient(270deg,#ffffff_0%,rgba(255,255,255,0)_100%)]" />
-
+          {isClient ? (
             <DatePicker
               selectedDate={selectedDate}
               dateScrollRef={dateScrollRef}
@@ -65,26 +67,26 @@ export default function BookingPage(): JSX.Element {
               setDateScroll={setDateScroll}
               handleDateSelect={handleDateSelect}
             />
+          ) : <div className="h-[89px] mb-8 sm:mb-10" />}
 
-            {selectedDate && (
-              <TimePicker
-                selectedDate={selectedDate}
-                selectedTime={selectedTime}
-                setSelectedTime={setSelectedTime}
-                timeScrollRef={timeScrollRef}
-                timeScroll={timeScroll}
-                setTimeScroll={setTimeScroll}
-              />
-            )}
-          </div>
+          {selectedDate && (
+            <TimePicker
+              selectedDate={selectedDate}
+              selectedTime={selectedTime}
+              setSelectedTime={setSelectedTime}
+              timeScrollRef={timeScrollRef}
+              timeScroll={timeScroll}
+              setTimeScroll={setTimeScroll}
+            />
+          )}
+        </div>
 
-          <div className="flex justify-center pr-5 sm:pr-0">
-            <button type="button" onClick={handleConfirm} disabled={!selectedDate || !selectedTime} className={clsx('w-full sm:max-w-[370px] text-white font-semibold text-[16px] rounded-full py-[18px]', selectedDate && selectedTime ? 'bg-(--text-primary) cursor-pointer' : 'bg-[#dadbe8] cursor-not-allowed')}>
-              Confirm
-            </button>
-          </div>
-        </section>
-      </main>
-    </>
+        <div className="flex justify-center pr-5 sm:pr-0">
+          <button type="button" onClick={handleConfirm} disabled={!selectedDate || !selectedTime} className={clsx('w-full sm:max-w-[370px] text-white font-semibold text-[16px] rounded-full py-[18px]', selectedDate && selectedTime ? 'bg-(--text-primary) cursor-pointer' : 'bg-[#dadbe8] cursor-not-allowed')}>
+            Confirm
+          </button>
+        </div>
+      </section>
+    </main>
   );
 }

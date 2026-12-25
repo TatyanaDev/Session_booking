@@ -1,15 +1,15 @@
+import React, { Dispatch, RefObject, SetStateAction } from 'react';
 import { format, isSameDay } from 'date-fns';
-import React, { RefObject } from 'react';
 import clsx from 'clsx';
+import { generateDates, generateTimeSlots } from '../utils/date';
 import { scrollByAmount, updateScroll } from '../utils/scroll';
-import { generateDates } from '../utils/date';
 import { ScrollState } from '../interfaces';
 
 interface DatePickerProps {
   selectedDate: Date | null;
   dateScrollRef: RefObject<HTMLDivElement | null>;
   dateScroll: ScrollState;
-  setDateScroll: React.Dispatch<React.SetStateAction<ScrollState>>;
+  setDateScroll: Dispatch<SetStateAction<ScrollState>>;
   handleDateSelect: (date: Date) => void;
 }
 
@@ -19,6 +19,8 @@ function DatePicker({
   selectedDate, dateScrollRef, dateScroll, setDateScroll, handleDateSelect,
 }: DatePickerProps) {
   const today: Date = new Date();
+  // Late in the evening today has no time slots left, so it is shown but can't be selected
+  const isTodayOver: boolean = !generateTimeSlots(today).length;
 
   const handleScroll = (direction: 'left' | 'right'): void => scrollByAmount(dateScrollRef, direction, SCROLL_AMOUNT);
 
@@ -34,7 +36,7 @@ function DatePicker({
         {generateDates(today).map(({ date, showMonthLabel }) => (
           <div key={date.toISOString()} className="flex flex-col min-w-16">
             <div className="h-[21px] text-[14px] text-(--text-secondary) mb-1">{showMonthLabel ? format(date, 'MMM') : null}</div>
-            <button type="button" onClick={() => handleDateSelect(date)} className={clsx('min-h-16 rounded-lg border flex flex-col items-center justify-center text-[16px] cursor-pointer', selectedDate && isSameDay(date, selectedDate) ? 'border-[#f7f7fc] bg-[#f7f7fc] text-(--text-accent) font-medium' : 'border-[#e8e8f4] text-(--text-primary)')}>
+            <button type="button" onClick={() => handleDateSelect(date)} disabled={isTodayOver && isSameDay(date, today)} className={clsx('min-h-16 rounded-lg border flex flex-col items-center justify-center text-[16px] cursor-pointer disabled:cursor-not-allowed disabled:text-[#c0c1d1]', selectedDate && isSameDay(date, selectedDate) ? 'border-[#f7f7fc] bg-[#f7f7fc] text-(--text-accent) font-medium' : 'border-[#e8ebf4] text-(--text-primary)')}>
               <span>{format(date, 'EEE')}</span>
               <span>{format(date, 'd')}</span>
             </button>

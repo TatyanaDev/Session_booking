@@ -18,9 +18,38 @@ body {
 
 @media screen and (min-width: 640px) {
   body {
-    background-image: url("/images/bg/desktop.webp");
-    background-position: center;
-    background-size: cover;
+    /* 1px of the 1440px-wide Figma frame, so the circles scale with the screen */
+    --figma-px: calc(100vw / 1440);
+    background-color: #e28f11;
+    background-image: none;
+  }
+
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    background-color: #aa580d;
+    /* Figma layer blur 412 = CSS blur 206 */
+    filter: blur(calc(206 * var(--figma-px)));
+    pointer-events: none;
+  }
+
+  /* Ellipse 1224 */
+  body::before {
+    top: calc(-475 * var(--figma-px));
+    right: calc(-358 * var(--figma-px));
+    width: calc(784 * var(--figma-px));
+    height: calc(784 * var(--figma-px));
+  }
+
+  /* Ellipse 1225 */
+  body::after {
+    bottom: calc(-532 * var(--figma-px));
+    left: calc(-331 * var(--figma-px));
+    width: calc(946 * var(--figma-px));
+    height: calc(946 * var(--figma-px));
   }
 }
 

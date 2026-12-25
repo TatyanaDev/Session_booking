@@ -16,7 +16,7 @@ export const updateScroll = (
   });
 };
 
-export const scrollByAmount = (ref: React.RefObject<HTMLDivElement | null>, direction: 'left' | 'right', amount: number): void => {
+export const scrollByAmount = (ref: RefObject<HTMLDivElement | null>, direction: 'left' | 'right', amount: number): void => {
   if (!ref.current) {
     return;
   }

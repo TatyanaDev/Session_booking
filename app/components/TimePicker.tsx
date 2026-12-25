@@ -1,4 +1,4 @@
-import React, { RefObject } from 'react';
+import React, { Dispatch, RefObject, SetStateAction } from 'react';
 import { format } from 'date-fns';
 import clsx from 'clsx';
 import { scrollByAmount, updateScroll } from '../utils/scroll';
@@ -11,7 +11,7 @@ interface TimePickerProps {
   setSelectedTime: (time: string) => void;
   timeScrollRef: RefObject<HTMLDivElement | null>;
   timeScroll: ScrollState;
-  setTimeScroll: React.Dispatch<React.SetStateAction<ScrollState>>;
+  setTimeScroll: Dispatch<SetStateAction<ScrollState>>;
 }
 
 const SCROLL_AMOUNT = 212;
@@ -36,7 +36,7 @@ function TimePicker({
           const isSelected = selectedTime === formatted;
 
           return (
-            <button key={time.toISOString()} type="button" onClick={() => setSelectedTime(formatted)} className={clsx('min-h-[45px] min-w-[81px] rounded-full border text-[14px] whitespace-nowrap cursor-pointer', isSelected ? 'border-[#f7f7fc] bg-[#f7f7fc] text-(--text-accent) font-medium' : 'border-[#e8e8f4] text-(--text-primary)')}>
+            <button key={time.toISOString()} type="button" onClick={() => setSelectedTime(formatted)} className={clsx('min-h-[45px] min-w-[81px] rounded-full border text-[14px] whitespace-nowrap cursor-pointer', isSelected ? 'border-[#f7f7fc] bg-[#f7f7fc] text-(--text-accent) font-medium' : 'border-[#e8ebf4] text-(--text-primary)')}>
               {timeLabel}
             </button>
           );

@@ -1,6 +1,6 @@
 import { Poppins, Kaisei_Tokumin } from 'next/font/google';
+import React, { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import React from 'react';
 import './globals.css';
 
 const poppins = Poppins({
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description: 'A responsive session booking app that lets users select a date and time slot, view availability up to 6 weeks ahead, and confirm appointments in just a few clicks.',
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
       <body className={`${poppins.variable} ${kaisei.variable} antialiased`}>{children}</body>
